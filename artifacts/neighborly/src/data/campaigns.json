@@ -1,0 +1,35 @@
+[
+  {
+    "id": "c1",
+    "name": "Summer Sale",
+    "status": "active",
+    "budget": "$500/mo",
+    "impressions": 92400,
+    "ctr": "7.2%",
+    "clicks": 6652,
+    "spend": "$340.50",
+    "reach": 45000
+  },
+  {
+    "id": "c2",
+    "name": "Grand Opening",
+    "status": "paused",
+    "budget": "$200/mo",
+    "impressions": 34200,
+    "ctr": "5.1%",
+    "clicks": 1744,
+    "spend": "$180.00",
+    "reach": 28000
+  },
+  {
+    "id": "c3",
+    "name": "Brand Awareness",
+    "status": "active",
+    "budget": "$300/mo",
+    "impressions": 158320,
+    "ctr": "6.8%",
+    "clicks": 10765,
+    "spend": "$295.20",
+    "reach": 85000
+  }
+]

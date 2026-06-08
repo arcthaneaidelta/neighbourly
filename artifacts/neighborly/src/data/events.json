@@ -1,0 +1,57 @@
+[
+  {
+    "id": "e1",
+    "title": "Annual Block Party",
+    "date": "Oct 15",
+    "time": "2:00 PM - 8:00 PM",
+    "location": "Elm Street (between 3rd and 5th)",
+    "organizer": "Neighborhood Association",
+    "rsvpCount": 145,
+    "category": "Community",
+    "description": "Join us for food, games, and music! Bring a dish to share. The street will be closed to traffic."
+  },
+  {
+    "id": "e2",
+    "title": "Community Garden Cleanup",
+    "date": "Oct 18",
+    "time": "9:00 AM - 12:00 PM",
+    "location": "Maplewood Community Garden",
+    "organizer": "Green Thumbs Club",
+    "rsvpCount": 24,
+    "category": "Volunteer",
+    "description": "Help us prepare the garden for winter. Bring your own gloves and tools if you have them."
+  },
+  {
+    "id": "e3",
+    "title": "Town Hall Meeting: New Park Design",
+    "date": "Oct 22",
+    "time": "7:00 PM - 9:00 PM",
+    "location": "Maplewood Community Center",
+    "organizer": "City Council",
+    "rsvpCount": 85,
+    "category": "Civic",
+    "description": "Review and discuss the proposed designs for the new park on 5th Street."
+  },
+  {
+    "id": "e4",
+    "title": "Farmers Market",
+    "date": "Every Saturday",
+    "time": "8:00 AM - 1:00 PM",
+    "location": "Train Station Parking Lot",
+    "organizer": "Local Vendors Assoc",
+    "rsvpCount": 320,
+    "category": "Market",
+    "description": "Fresh produce, baked goods, and crafts from local vendors."
+  },
+  {
+    "id": "e5",
+    "title": "Kids Story Time",
+    "date": "Oct 25",
+    "time": "10:30 AM - 11:30 AM",
+    "location": "Maplewood Public Library",
+    "organizer": "Children's Librarian",
+    "rsvpCount": 18,
+    "category": "Family",
+    "description": "Weekly story time for toddlers and preschoolers. This week's theme: Autumn!"
+  }
+]

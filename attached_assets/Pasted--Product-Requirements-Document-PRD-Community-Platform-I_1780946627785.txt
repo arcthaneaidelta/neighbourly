@@ -1,0 +1,813 @@
+# Product Requirements Document (PRD)
+## Community Platform — Interactive Frontend Demo
+**Prepared for:** Upwork Proposal Demo  
+**Type:** Frontend-Only Interactive Demo (No Backend Required)  
+**Purpose:** Win client confidence by showcasing full-stack UI/UX capability  
+**Target Builder:** Replit / Antigravity  
+
+---
+
+## 1. PROJECT OVERVIEW
+
+### 1.1 What We're Building
+A pixel-perfect, award-worthy interactive frontend demo of a **Neighborhood Community Platform** — similar in concept to Nextdoor.com — that showcases the developer's ability to build the full product the client described. This is a demo, meaning all data is mocked/static, but every page must feel 100% real and fully interactive.
+
+### 1.2 Core Philosophy
+- **Professional, soothing color palette** — no neons, no gloss, no generic AI purple gradients
+- **Light + Dark mode** — toggled from the navbar, persisted in localStorage
+- **60fps performance cap** — GPU-composited animations only (transform, opacity), no layout-thrashing
+- **Mobile-first responsive** — flawless on 375px iPhone through 1920px desktop
+- **Micro-interactions everywhere** — every button, card, input, and nav item reacts to hover/click
+- **Scroll animations** — elements reveal on scroll using IntersectionObserver
+- **Feels like a shipped product**, not a mockup
+
+---
+
+## 2. DESIGN SYSTEM
+
+### 2.1 Color Palette
+
+#### Light Mode
+| Token | Value | Usage |
+|---|---|---|
+| `--bg-primary` | `#F8F7F4` | Main background (warm off-white) |
+| `--bg-secondary` | `#F0EDE8` | Card backgrounds |
+| `--bg-tertiary` | `#E8E4DC` | Subtle section dividers |
+| `--text-primary` | `#1C1917` | Headings |
+| `--text-secondary` | `#57534E` | Body text |
+| `--text-muted` | `#A8A29E` | Captions, placeholders |
+| `--accent-primary` | `#2D6A4F` | Primary CTA, links (deep forest green) |
+| `--accent-secondary` | `#52B788` | Hover states, badges |
+| `--accent-warm` | `#D4A853` | Notifications, highlights (warm gold) |
+| `--border` | `#E2DDD8` | Card borders, dividers |
+| `--shadow` | `rgba(28,25,23,0.08)` | Card shadows |
+
+#### Dark Mode
+| Token | Value | Usage |
+|---|---|---|
+| `--bg-primary` | `#141210` | Deep warm black |
+| `--bg-secondary` | `#1C1917` | Card backgrounds |
+| `--bg-tertiary` | `#242220` | Hover surfaces |
+| `--text-primary` | `#F5F0E8` | Headings |
+| `--text-secondary` | `#C4B9AD` | Body text |
+| `--text-muted` | `#78716C` | Captions |
+| `--accent-primary` | `#52B788` | Primary (lighter green for dark bg) |
+| `--accent-secondary` | `#2D6A4F` | Secondary states |
+| `--accent-warm` | `#D4A853` | Same gold — consistent identity |
+| `--border` | `#2A2622` | Subtle borders |
+| `--shadow` | `rgba(0,0,0,0.35)` | Deeper shadows |
+
+### 2.2 Typography
+- **Display / Hero Font:** `"Fraunces"` (Google Fonts) — variable weight, organic serif personality. Used for hero headlines, section titles.
+- **UI / Body Font:** `"DM Sans"` (Google Fonts) — clean, readable, modern. Used for all UI text, buttons, nav.
+- **Monospace (for code snippets / stats):** `"JetBrains Mono"` — used sparingly in analytics/stats sections.
+
+```
+Font Scale:
+--text-xs:   0.75rem   (12px)
+--text-sm:   0.875rem  (14px)
+--text-base: 1rem      (16px)
+--text-lg:   1.125rem  (18px)
+--text-xl:   1.25rem   (20px)
+--text-2xl:  1.5rem    (24px)
+--text-3xl:  1.875rem  (30px)
+--text-4xl:  2.25rem   (36px)
+--text-5xl:  3rem      (48px)
+--text-6xl:  3.75rem   (60px)
+```
+
+### 2.3 Spacing & Radius
+```
+--radius-sm:  6px
+--radius-md:  12px
+--radius-lg:  20px
+--radius-xl:  32px
+--radius-full: 9999px
+
+--space-xs:  4px
+--space-sm:  8px
+--space-md:  16px
+--space-lg:  24px
+--space-xl:  40px
+--space-2xl: 64px
+--space-3xl: 96px
+```
+
+### 2.4 Animation Tokens
+```css
+--ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* slight overshoot */
+--ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
+
+--duration-fast:   150ms
+--duration-base:   250ms
+--duration-slow:   400ms
+--duration-slower: 600ms
+```
+
+---
+
+## 3. TECH STACK (for Replit/Antigravity)
+
+- **Framework:** Next.js 14 (App Router) with TypeScript
+- **Styling:** Tailwind CSS + CSS Custom Properties for theme tokens
+- **Animations:** Framer Motion for page transitions + scroll reveals; CSS for micro-interactions
+- **Icons:** Lucide React
+- **Mock Data:** Static JSON files in `/data/` folder (no API calls needed)
+- **Theme:** next-themes for dark/light mode
+- **Maps (mock):** Static map image from placeholder with overlay pins (no live map API needed)
+- **Charts (mock):** Recharts with hardcoded data
+
+---
+
+## 4. SITE STRUCTURE & PAGES
+
+### Pages to Build:
+1. **`/`** — Landing Page (Public)
+2. **`/feed`** — Community Feed (Logged-in home)
+3. **`/map`** — Neighborhood Map View
+4. **`/marketplace`** — Local Marketplace / Classifieds
+5. **`/advertising`** — Ad Platform Dashboard (like Nextdoor Ads)
+6. **`/profile`** — User Profile Page
+7. **`/messages`** — Chat & Messaging UI
+8. **`/notifications`** — Notifications Center
+9. **`/analytics`** — Analytics Dashboard (for business users)
+10. **`/login`** — Auth Page (UI only)
+
+---
+
+## 5. PAGE-BY-PAGE SPECIFICATIONS
+
+---
+
+### 5.1 LOADING SCREEN (Global)
+
+**Behavior:** Shown for 1.8s on first load, then fades out.
+
+**Design:**
+- Full-screen, matches current theme color `--bg-primary`
+- Centered: animated SVG logo (neighborhood house icon morphing) + app name "Neighborly"
+- Tagline fades in below: *"Your neighborhood, connected."*
+- Subtle progress bar at bottom that fills over 1.8s
+- Fade-out transition: the whole loader dissolves with `opacity: 0` + slight upward translate
+
+**Animation:**
+```
+Logo SVG: paths draw themselves using stroke-dashoffset trick
+Tagline: fades in at 0.6s delay
+Progress bar: width 0→100% over 1.8s with ease-out
+```
+
+---
+
+### 5.2 GLOBAL NAVBAR
+
+**Behavior:** Fixed top, blurs background on scroll (`backdrop-filter: blur(16px)`), shrinks slightly on scroll.
+
+**Left side:**
+- App logo (SVG house/community icon) + "Neighborly" wordmark in Fraunces
+
+**Center (desktop):**
+- Navigation links: Feed | Map | Marketplace | Messages | Notifications (with badge counter)
+- Active link has animated underline that slides between items
+
+**Right side:**
+- Dark/Light mode toggle: animated sun/moon icon swap with rotation
+- User avatar (circular, with online indicator dot)
+- On mobile: hamburger → full-screen slide-in menu
+
+**Micro-interactions:**
+- Nav links: text color transitions + sliding underline indicator
+- Avatar: subtle ring pulse on hover
+- Mode toggle: icon rotates 360° on switch + background flashes
+
+---
+
+### 5.3 PAGE 1: LANDING PAGE (`/`)
+
+This is the most important page. It must be jaw-dropping.
+
+#### Section 1 — Hero
+**Layout:** Split: left=text, right=animated phone mockup (CSS-drawn, no image needed)
+
+**Headline (Fraunces, 60px):**  
+"Your neighborhood has never been this connected."
+
+**Subheadline (DM Sans, 18px, muted):**  
+"Join thousands of neighbors sharing local news, marketplace deals, safety alerts, and community events — all in one place."
+
+**CTA Buttons:**
+- Primary: "Join Your Neighborhood" (filled, forest green)
+- Secondary: "See How It Works" (ghost button, scrolls to features)
+
+**Right panel:** Animated phone frame (pure CSS) cycling through 3 app screens with crossfade:
+- Screen 1: Community feed card
+- Screen 2: Map with pins
+- Screen 3: Chat conversation
+
+**Background:**  
+- Light mode: warm off-white with very subtle dot-grid pattern (SVG background)
+- Dark mode: deep warm dark with grain texture overlay (5% opacity noise using CSS filter)
+
+**Scroll indicator:** Bouncing chevron at bottom
+
+**Animation on load:**
+- Headline words slide in from bottom, staggered (50ms between words)
+- Buttons fade + scale in
+- Phone mockup slides in from right
+- Background dots slowly drift (CSS animation, no JS)
+
+---
+
+#### Section 2 — Social Proof Bar
+**Full-width strip, slight bg difference**
+
+Content (mocked): 
+```
+12,400+ Neighborhoods  •  2.8M+ Members  •  48 States  •  4.9★ App Rating
+```
+- Numbers count up from 0 when scrolled into view (IntersectionObserver)
+- Logos of "press mentions": TechCrunch, Forbes, Product Hunt (SVG text, no actual logos)
+
+---
+
+#### Section 3 — Features Grid
+**Headline:** "Everything your neighborhood needs"
+
+**6 Feature Cards** in responsive 3×2 grid (2×3 on mobile), reveal on scroll with stagger:
+
+| Icon | Title | Description |
+|---|---|---|
+| 🗺️ | Neighborhood Map | See what's happening near you on an interactive map |
+| 💬 | Real-time Chat | Message neighbors privately or in community groups |
+| 🛍️ | Local Marketplace | Buy, sell, and give away items in your neighborhood |
+| 📢 | Community Alerts | Safety updates, lost pets, local news instantly |
+| 📊 | Business Analytics | Local businesses get powerful insights and ad tools |
+| 🎉 | Events & Gatherings | Discover and create neighborhood events |
+
+**Card design:**
+- Floating card with subtle border
+- Icon in colored pill badge (accent green bg)
+- On hover: card lifts (translateY -6px), shadow deepens, icon badge scales up slightly
+- Scroll reveal: fade + translateY(30px → 0) with stagger
+
+---
+
+#### Section 4 — How It Works
+**3-step timeline layout** (horizontal on desktop, vertical on mobile)
+
+Steps:
+1. **Sign Up** — Verify your address to join your neighborhood
+2. **Connect** — Follow neighbors, join groups, explore the map
+3. **Engage** — Post updates, sell items, discover local events
+
+Each step: large numbered circle, icon, title, description  
+Connecting line animates from left to right on scroll
+
+---
+
+#### Section 5 — App Preview / Feature Showcase
+**Alternating rows (image left/text right, then flip):**
+
+Row 1: Mock feed screenshot (CSS-drawn card stack) + text about "Real-time neighborhood feed"  
+Row 2: Mock map UI + text about "See everything on the map"  
+Row 3: Mock ad dashboard + text about "Grow your local business"
+
+Each row slides in from alternating sides on scroll.
+
+---
+
+#### Section 6 — Testimonials
+**3 testimonial cards** in horizontal scroll on mobile, grid on desktop
+
+Each card:
+- Quote text
+- Avatar (CSS-generated colored initial circle)
+- Name + Neighborhood (e.g., "Sarah M. — Maplewood, NJ")
+- Star rating
+
+Hover: subtle card lift + quote mark animates larger
+
+---
+
+#### Section 7 — CTA Banner
+**Full-width section, accent green background (both modes)**
+
+"Ready to connect with your neighborhood?"  
+[Get Started Free] [Learn More]
+
+Subtle animated background: slow-moving gradient mesh
+
+---
+
+#### Section 8 — Footer (Contact Section)
+
+**4-column layout:**
+
+Column 1: Logo + tagline + social icons (Twitter/X, Instagram, LinkedIn, Facebook)  
+Column 2: Product links (Feed, Map, Marketplace, Advertising)  
+Column 3: Company (About, Blog, Careers, Press)  
+Column 4: **Contact Form** (name, email, message — UI only, no submit action)
+
+Bottom bar: Copyright + Privacy Policy + Terms
+
+**Social icons:** On hover, each icon lifts + changes to brand color  
+**Contact form:** Inputs have floating labels that animate up on focus; Submit button has loading shimmer on click
+
+---
+
+### 5.4 PAGE 2: COMMUNITY FEED (`/feed`)
+
+**Layout:** 3-column (left sidebar | center feed | right sidebar) — collapses to single column on mobile
+
+#### Left Sidebar
+- User profile card (avatar, name, neighborhood, member since)
+- Neighborhood stats: Members online, Posts today, Active groups
+- Quick links: My Groups, Saved Posts, My Events
+- "Trending in Your Area" topics list
+
+#### Center Feed
+
+**Post Composer:**
+- Rounded card at top
+- Avatar + "What's happening in Maplewood?" placeholder
+- Attachment buttons: Photo, Event, Poll, Alert (each with icon + label)
+- On click: composer expands with smooth height animation, reveals full textarea + formatting options
+
+**Feed Posts (mock 8-10 posts):**
+
+Each post type has unique visual treatment:
+
+**Post Types:**
+1. **Text Post** — Avatar, name, timestamp, body text, like/comment/share actions
+2. **Photo Post** — Above + photo grid (1, 2, or 4 images in CSS grid)
+3. **Safety Alert** — Red/amber accent border, 🚨 icon, bold "Safety Alert" badge
+4. **Lost Pet** — Warm amber border, 🐾 badge, pet photo
+5. **Marketplace Listing** — Product image, price badge, "Message Seller" button
+6. **Event** — Calendar icon, date badge, RSVP button with counter
+7. **Poll** — Options with animated progress bars, vote button
+
+**Post Actions:**
+- Like: Heart icon that fills red + bounces on click (CSS keyframe)
+- Comment: Click to expand inline comment thread with smooth animation
+- Share: Click shows share popover with neighborhood groups to share to
+
+**Infinite scroll simulation:** "Load more posts" button at bottom with loading spinner
+
+#### Right Sidebar
+- "Neighbors You May Know" cards (3 suggestions with Follow button)
+- Upcoming Events (3 events with date, title, RSVP count)
+- Local Business Spotlight card
+- Safety map thumbnail
+
+---
+
+### 5.5 PAGE 3: NEIGHBORHOOD MAP (`/map`)
+
+**Layout:** Full-screen map with floating overlay panels
+
+**Map Area:**
+- Use a static map image (OpenStreetMap screenshot or placeholder)
+- Overlaid with CSS-positioned custom pin markers (absolutely positioned)
+- Pins are color-coded by category (green=events, amber=alerts, blue=marketplace, red=safety)
+- Pins pulse with CSS animation (scale + opacity keyframe)
+- Clicking a pin: opens a floating info card (smooth scale-in animation) with preview of the post
+
+**Left panel (collapsible):**
+- Filter buttons: All | Events | Safety | Marketplace | Businesses
+- Filter chips animate in/out when toggled
+- List of nearby items matching current filter
+
+**Map Controls (top right):**
+- Zoom + / - buttons (UI only)
+- My Location button
+- Layer toggle
+
+**Mobile:** Panel collapses to bottom drawer that slides up
+
+---
+
+### 5.6 PAGE 4: MARKETPLACE (`/marketplace`)
+
+**Header:** Search bar (full width, prominent) + Filter row (Category, Distance, Price, Sort)
+
+**Listing Grid:**
+- Responsive masonry-style grid: 4 cols desktop, 2 cols mobile
+- 12 mock listings across categories: furniture, electronics, clothing, free stuff, vehicles
+
+**Listing Card:**
+- Photo (full bleed top)
+- Price badge (top left overlay)
+- "FREE" badge in accent gold when price is 0
+- Category chip
+- Item title
+- Distance ("0.3 miles away")
+- Seller avatar + name
+- Posted time ("2h ago")
+- Favorite heart button (top right, toggles on click)
+
+**Hover state:** Card lifts, image scales to 103% (overflow hidden creates zoom effect), shadow deepens
+
+**Listing Detail Modal:**
+- Click any card: opens full-screen modal with smooth scale + fade animation
+- Multiple photos (gallery with dot navigation)
+- Full description
+- Seller profile card
+- "Message Seller" button
+- Similar listings below
+- Close: ESC key or X button
+
+**Category filter:** Clicking a category chip filters grid with smooth fade/reorder animation
+
+---
+
+### 5.7 PAGE 5: ADVERTISING PLATFORM (`/advertising`)
+
+This page is critical — client specifically mentioned "robust advertising platform similar to Nextdoor."
+
+**Layout:** Dashboard-style with sidebar + main content
+
+#### Sidebar
+- Ad Account selector dropdown
+- Navigation: Overview | Campaigns | Ad Sets | Creatives | Audience | Billing
+
+#### Main — Overview Tab (Default)
+
+**Top KPI Row (4 cards):**
+| Metric | Value | Change |
+|---|---|---|
+| Total Impressions | 284,920 | +12.4% ↑ |
+| Total Clicks | 18,347 | +8.2% ↑ |
+| Click-Through Rate | 6.44% | +0.3% ↑ |
+| Ad Spend | $1,240.00 | -$180 ↓ |
+
+Each card: icon, large number (counts up on load), percentage change pill (green/red)
+
+**Main Chart:**
+- Line chart (Recharts): Impressions vs Clicks over last 30 days
+- Two colored lines with smooth curve
+- Custom tooltip on hover
+- Date range picker (7D | 30D | 90D | Custom) — switching rerenders chart with animation
+
+**Campaign Table:**
+| Campaign | Status | Budget | Impressions | CTR | Actions |
+|---|---|---|---|---|---|
+| Summer Sale | 🟢 Active | $500/mo | 92,400 | 7.2% | Edit/Pause |
+| Grand Opening | 🟡 Paused | $200/mo | 34,200 | 5.1% | Edit/Resume |
+| Brand Awareness | 🟢 Active | $300/mo | 158,320 | 6.8% | Edit/Pause |
+
+Table rows: hover highlight, status badges with pulse animation on Active
+
+**"Create Campaign" button:** Prominent CTA in header, opens multi-step modal:
+- Step 1: Campaign objective (Awareness | Traffic | Leads) — visual card selector
+- Step 2: Audience targeting (location radius, demographics, interests)
+- Step 3: Budget & Schedule
+- Step 4: Creative upload
+- Each step: slides left/right with smooth transition, progress bar at top
+
+#### Audience Tab
+- Map showing targeting radius (same mock map approach)
+- Demographic breakdown donut charts (Recharts)
+- Interest category multi-select
+
+#### Creatives Tab
+- Ad preview cards showing how ads appear in the feed (in-app ad preview)
+- Toggle between Desktop and Mobile preview
+
+---
+
+### 5.8 PAGE 6: USER PROFILE (`/profile`)
+
+**Cover Photo area:** Gradient or pattern banner (full width)  
+**Avatar:** Large, circular, overlapping cover bottom edge (classic profile layout)  
+**Edit Profile button:** Top right (UI only)
+
+**Profile Stats Bar:**
+Posts | Followers | Following | Neighborhood Reputation Score (star rating)
+
+**Tab Navigation (animated underline):**
+Posts | About | Marketplace Listings | Reviews & Feedback | Activity
+
+**Posts Tab (default):** 
+- Grid of user's posts (photo grid + text posts mixed)
+
+**About Tab:**
+- Joined date, Neighborhood, Verification badge (address verified)
+- Interests tags (clickable chips)
+- Bio text
+
+**Reviews Tab:**
+- Star rating breakdown bar chart
+- List of reviews from neighbors
+- Each review: avatar, rating, text, timestamp
+
+---
+
+### 5.9 PAGE 7: MESSAGES (`/messages`)
+
+**Layout:** Two-panel (conversation list | chat window) — full height
+
+**Left Panel — Conversation List:**
+- Search bar at top
+- Filter tabs: All | Unread | Groups
+- Conversation rows:
+  - Avatar (with online indicator)
+  - Name + last message preview
+  - Timestamp
+  - Unread count badge
+  - Active conversation: highlighted with accent bg
+- Hover: background transitions smoothly
+
+**Right Panel — Chat Window:**
+- Header: Contact name, online status, video/call icons (UI only)
+- Message area: scrollable, bottom-anchored
+- Message bubbles: 
+  - Sent (right, accent green bg)
+  - Received (left, secondary bg)
+  - Timestamps between message groups
+  - Read receipts (double checkmarks)
+  - Image messages: show thumbnail with expand on click
+- Input area:
+  - Emoji button (opens emoji picker — UI only, pre-placed)
+  - Attachment button
+  - Expanding textarea (grows as user types)
+  - Send button: disabled when empty, enabled when text present; click animates button + message flies up to thread
+
+**Animations:**
+- New message slides up from bottom
+- Typing indicator (three bouncing dots) appears when "other person is typing" (simulated with setTimeout)
+- Conversation switch: right panel crossfades
+
+---
+
+### 5.10 PAGE 8: NOTIFICATIONS (`/notifications`)
+
+**Header:** "Notifications" title + "Mark all read" button + Filter (All | Unread | Mentions | Safety)
+
+**Notification List:**
+Each notification has:
+- Type icon (colored circle: green=social, amber=alert, blue=message, red=safety)
+- Avatar of who triggered it
+- Notification text
+- Timestamp (relative: "3 min ago")
+- Unread indicator (dot)
+- Hover: background highlight + subtle slide right
+
+**Notification Types (mock 15+):**
+- "Sarah liked your post"
+- "New Safety Alert in your area"
+- "John replied to your comment"
+- "New item listed in Marketplace near you"
+- "You have a new message"
+- "Upcoming event: Block Party tomorrow"
+- "[Business] is running a promotion in your area"
+- "Your ad campaign reached 1,000 impressions"
+
+**Read/Unread state:** Clicking marks as read (dot disappears with fade)  
+**Clear animation:** "Mark all read" triggers all dots to fade out in stagger
+
+---
+
+### 5.11 PAGE 9: ANALYTICS DASHBOARD (`/analytics`)
+
+**For business account users**
+
+**Header:** Business name + account switcher + date range picker
+
+**Summary KPIs (6 cards in 3×2 grid):**
+- Profile Views: 4,820
+- Post Reach: 28,400
+- Follower Growth: +142
+- Message Inquiries: 38
+- Ad Impressions: 92,000
+- Review Score: 4.7 ★
+
+**Charts Section:**
+
+Row 1:
+- Area chart: Profile views over 30 days (Recharts)
+- Bar chart: Engagement by day of week
+
+Row 2:
+- Donut chart: Audience age breakdown
+- Map heatmap (mock): pins clustered by neighborhood area
+
+**Top Posts Table:**
+- Post thumbnail + text
+- Reach, Likes, Comments, Shares columns
+- Sorted by reach by default
+
+**Audience Insights panel:**
+- Demographics: Age groups, Gender, Top neighborhoods (progress bars)
+
+---
+
+### 5.12 PAGE 10: LOGIN / AUTH (`/login`)
+
+**Split layout:** Left=branding, Right=form
+
+**Left panel:**
+- App logo large
+- Tagline
+- 3 small feature highlights with icons
+- Subtle animated background (slow gradient shift)
+
+**Right panel:**
+- Tab toggle: "Sign In" | "Sign Up" (animated underline switcher)
+- Sign In form: Email, Password, Forgot Password link, Sign In button
+- Sign Up form: Name, Email, Address (for neighborhood verification), Password
+- Social login buttons: "Continue with Google" | "Continue with Apple" (UI only)
+- Legal: "By signing up you agree to our Terms and Privacy Policy"
+
+**Form interactions:**
+- Inputs: floating labels that animate up on focus
+- Password field: show/hide toggle
+- Submit button: loading spinner on click → success checkmark animation
+- Error states: input border turns red + shake animation
+
+---
+
+## 6. GLOBAL COMPONENTS
+
+### 6.1 Dark/Light Mode Toggle
+- Button in navbar
+- Persisted in localStorage
+- Transition: all color CSS variables transition over 300ms (add `transition: background-color 300ms, color 300ms, border-color 300ms` to body)
+- Icon: animated sun ↔ moon SVG morph
+
+### 6.2 Toast Notifications
+- Appear bottom-right
+- Slide in from right, auto-dismiss after 3s
+- Types: success (green), warning (amber), error (red), info (blue)
+- Stack if multiple
+
+### 6.3 Scroll Progress Bar
+- Thin bar at very top of viewport (above navbar)
+- Fills from left to right as user scrolls
+- Color: `--accent-primary`
+
+### 6.4 Smooth Scroll
+- All anchor links scroll smoothly
+- `scroll-behavior: smooth` globally
+
+### 6.5 Page Transitions
+- Route changes: current page fades + slides out left, new page fades + slides in from right
+- Duration: 300ms
+
+### 6.6 Skeleton Loading States
+- All data cards (feed posts, listing cards, notification rows) show skeleton shimmer before "loading" (simulated 800ms delay on page enter)
+- Skeleton: animated gradient shimmer from left to right
+
+---
+
+## 7. RESPONSIVE BREAKPOINTS
+
+```
+Mobile:   375px–767px
+Tablet:   768px–1023px
+Desktop:  1024px–1440px
+Wide:     1440px+
+```
+
+**Mobile-specific:**
+- Navbar collapses to hamburger + full-screen overlay menu
+- Feed: single column
+- Map: panel becomes bottom sheet drawer
+- Messages: conversation list and chat are separate screens (with back button)
+- Marketplace: 2-column grid
+- Advertising dashboard: stacked single column
+
+---
+
+## 8. PERFORMANCE REQUIREMENTS
+
+- All animations use `transform` and `opacity` only (no `top/left/width/height` animations)
+- Images: use `loading="lazy"` on all below-fold images
+- Heavy components (charts, map) use dynamic imports with `next/dynamic`
+- Target: 60fps on mid-range Android (Moto G Power equivalent)
+- No scroll jank: IntersectionObserver for scroll reveals (not scroll event listener)
+- Debounce search inputs (300ms)
+
+---
+
+## 9. MOCK DATA REQUIREMENTS
+
+Create `/data/` directory with these JSON files:
+
+- `posts.json` — 10 feed posts (varied types)
+- `marketplace.json` — 12 listings with placeholder image URLs
+- `messages.json` — 3 conversation threads with message history
+- `notifications.json` — 15 notifications
+- `campaigns.json` — 3 ad campaigns with metrics
+- `analytics.json` — 30 days of chart data
+- `users.json` — Current user profile + 8 neighbor suggestions
+- `events.json` — 5 upcoming events
+
+Use `https://picsum.photos/` for all placeholder images.  
+Use `https://api.dicebear.com/7.x/avataaars/svg?seed=NAME` for avatars.
+
+---
+
+## 10. FILE STRUCTURE (Next.js)
+
+```
+/
+├── app/
+│   ├── layout.tsx          # Root layout with ThemeProvider, Navbar, Footer
+│   ├── page.tsx            # Landing page
+│   ├── feed/page.tsx
+│   ├── map/page.tsx
+│   ├── marketplace/page.tsx
+│   ├── advertising/page.tsx
+│   ├── profile/page.tsx
+│   ├── messages/page.tsx
+│   ├── notifications/page.tsx
+│   ├── analytics/page.tsx
+│   └── login/page.tsx
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   ├── Footer.tsx
+│   │   └── Sidebar.tsx
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Badge.tsx
+│   │   ├── Modal.tsx
+│   │   ├── Toast.tsx
+│   │   ├── Skeleton.tsx
+│   │   └── ThemeToggle.tsx
+│   ├── feed/
+│   │   ├── PostCard.tsx
+│   │   ├── PostComposer.tsx
+│   │   └── PostTypes/
+│   ├── marketplace/
+│   │   ├── ListingCard.tsx
+│   │   └── ListingModal.tsx
+│   ├── advertising/
+│   │   ├── KPICard.tsx
+│   │   ├── CampaignTable.tsx
+│   │   └── CreateCampaignModal.tsx
+│   ├── messages/
+│   │   ├── ConversationList.tsx
+│   │   └── ChatWindow.tsx
+│   └── analytics/
+│       └── ChartComponents.tsx
+├── data/
+│   ├── posts.json
+│   ├── marketplace.json
+│   └── ...
+├── styles/
+│   └── globals.css         # CSS variables, base styles
+├── lib/
+│   └── theme.ts
+└── public/
+    └── assets/
+```
+
+---
+
+## 11. DELIGHT DETAILS (Don't Skip These)
+
+These are the things that separate "good" from "holy sh*t":
+
+1. **Custom cursor** (desktop only): Slightly larger dot cursor that lags slightly behind mouse with smooth lerp interpolation. Changes to pointer on hoverable elements.
+
+2. **Noise texture overlay** (dark mode): 3% opacity SVG noise filter over entire page for premium depth.
+
+3. **Magnetic buttons**: Primary CTA buttons have subtle magnetic pull toward cursor on hover (JS mousemove).
+
+4. **Number counter animations**: All stats/metrics count up from 0 on scroll-enter.
+
+5. **Smooth hash scrolling**: Landing page "See How It Works" scrolls to features with offset for fixed navbar.
+
+6. **Tab focus styles**: Beautiful custom focus rings (no ugly browser default) — `outline: 2px solid var(--accent-primary); outline-offset: 3px`.
+
+7. **Empty states**: Every list/feed has a beautiful illustrated empty state (CSS illustration, no external images) with a CTA.
+
+8. **Responsive images**: The phone mockup on the hero scales and repositions gracefully from desktop → tablet → mobile.
+
+9. **Reduced motion**: All animations wrapped with `@media (prefers-reduced-motion: reduce)` fallback — fades only, no movement.
+
+10. **Scrollbar styling**: Custom thin scrollbar matching the theme (webkit-scrollbar).
+
+---
+
+## 12. DEMO FLOW SUGGESTION (for proposal note to client)
+
+Suggested exploration order:
+1. Landing page (observe scroll animations)
+2. Click "Join Your Neighborhood" → Login page
+3. Navigate to Feed
+4. Click on a post to expand comments
+5. Visit Marketplace → click a listing
+6. Visit Advertising → Create Campaign modal
+7. Visit Messages → send a mock message
+8. Visit Analytics
+9. Toggle dark mode
+
+Total demo time: ~5 minutes to see everything.
+
+---
+
+*End of PRD — Version 1.0*

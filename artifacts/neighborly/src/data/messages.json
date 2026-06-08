@@ -1,0 +1,29 @@
+[
+  {
+    "id": "conv1",
+    "contact": { "name": "Sarah Miller", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah%20Miller", "online": true },
+    "messages": [
+      { "id": "m1", "sender": "Sarah Miller", "content": "Hey! Are you still interested in the bookshelf?", "timestamp": "10:30 AM", "read": true },
+      { "id": "m2", "sender": "me", "content": "Yes, definitely! Can I come by around 5 PM to pick it up?", "timestamp": "10:35 AM", "read": true },
+      { "id": "m3", "sender": "Sarah Miller", "content": "5 PM works perfectly. See you then!", "timestamp": "10:36 AM", "read": true }
+    ]
+  },
+  {
+    "id": "conv2",
+    "contact": { "name": "Neighborhood Watch Group", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Group", "online": false },
+    "messages": [
+      { "id": "m4", "sender": "John D", "content": "Did anyone else hear that loud noise near the park?", "timestamp": "Yesterday", "read": true },
+      { "id": "m5", "sender": "Emily Chen", "content": "Yes, I think it was just a car backfiring.", "timestamp": "Yesterday", "read": true },
+      { "id": "m6", "sender": "me", "content": "Good to know, thanks for confirming.", "timestamp": "Yesterday", "read": true }
+    ]
+  },
+  {
+    "id": "conv3",
+    "contact": { "name": "David Smith", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=David%20Smith", "online": true },
+    "messages": [
+      { "id": "m7", "sender": "me", "content": "Hi David, is the bike still available?", "timestamp": "2 days ago", "read": true },
+      { "id": "m8", "sender": "David Smith", "content": "Yes it is! I've attached a few more pictures so you can see the condition.", "timestamp": "2 days ago", "read": true, "image": "https://picsum.photos/seed/bike_extra/400/300" },
+      { "id": "m9", "sender": "David Smith", "content": "Let me know if you want to come take a look.", "timestamp": "2 days ago", "read": false }
+    ]
+  }
+]

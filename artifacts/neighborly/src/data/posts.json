@@ -1,0 +1,99 @@
+[
+  {
+    "id": "post-1",
+    "type": "text",
+    "author": { "name": "Sarah Miller", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah%20Miller", "neighborhood": "Maplewood, NJ" },
+    "timestamp": "2 hours ago",
+    "content": "Has anyone else noticed the new coffee shop opening on Main Street? I saw the sign this morning and I am so excited!",
+    "likes": 24,
+    "comments": [
+      { "id": "c1", "author": { "name": "John D", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=John%20D" }, "content": "Yes! I think it's called 'Bean & Leaf'. Opening next Tuesday.", "timestamp": "1 hour ago" }
+    ],
+    "shares": 2
+  },
+  {
+    "id": "post-2",
+    "type": "photo",
+    "author": { "name": "Alex Johnson", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex%20Johnson", "neighborhood": "Maplewood, NJ" },
+    "timestamp": "4 hours ago",
+    "content": "Beautiful sunrise over the park this morning! Perfect start to the day.",
+    "images": ["https://picsum.photos/seed/park1/400/300"],
+    "likes": 56,
+    "comments": [],
+    "shares": 5
+  },
+  {
+    "id": "post-3",
+    "type": "safety_alert",
+    "author": { "name": "Maplewood Police Dept", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Police", "neighborhood": "Maplewood" },
+    "timestamp": "5 hours ago",
+    "content": "Traffic Alert: Elm Street will be closed from 10 AM to 2 PM for emergency road repairs. Please use Oak Avenue as a detour.",
+    "likes": 12,
+    "comments": [],
+    "shares": 34
+  },
+  {
+    "id": "post-4",
+    "type": "lost_pet",
+    "author": { "name": "Emily Chen", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emily%20Chen", "neighborhood": "Maplewood, NJ" },
+    "timestamp": "1 day ago",
+    "content": "LOST CAT: Our golden retriever mix 'Buddy' got out of the yard near 4th and Pine. He has a blue collar. Please let us know if you see him!",
+    "images": ["https://picsum.photos/seed/buddy/400/300"],
+    "likes": 89,
+    "comments": [
+      { "id": "c2", "author": { "name": "Mike R", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Mike%20R" }, "content": "I'll keep an eye out!", "timestamp": "23 hours ago" }
+    ],
+    "shares": 112
+  },
+  {
+    "id": "post-5",
+    "type": "marketplace",
+    "author": { "name": "David Smith", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=David%20Smith", "neighborhood": "Maplewood, NJ" },
+    "timestamp": "2 days ago",
+    "content": "Selling my gently used road bike. Great condition, just don't use it enough. Pick up near the high school.",
+    "price": "$150",
+    "category": "Vehicles",
+    "images": ["https://picsum.photos/seed/bike1/400/300"],
+    "likes": 5,
+    "comments": [],
+    "shares": 1
+  },
+  {
+    "id": "post-6",
+    "type": "event",
+    "author": { "name": "Neighborhood Association", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Association", "neighborhood": "Maplewood" },
+    "timestamp": "3 days ago",
+    "content": "Join us for the annual Maplewood Block Party! Food, games, and music for the whole family.",
+    "eventDate": "Saturday, 2 PM",
+    "likes": 145,
+    "comments": [],
+    "shares": 45
+  },
+  {
+    "id": "post-7",
+    "type": "poll",
+    "author": { "name": "City Council", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Council", "neighborhood": "Maplewood" },
+    "timestamp": "4 days ago",
+    "content": "What should we do with the empty lot on 5th Street?",
+    "pollOptions": [
+      { "text": "Community Garden", "votes": 120 },
+      { "text": "Dog Park", "votes": 85 },
+      { "text": "Playground", "votes": 42 }
+    ],
+    "likes": 34,
+    "comments": [],
+    "shares": 8
+  },
+  {
+    "id": "post-8",
+    "type": "text",
+    "author": { "name": "Linda K", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Linda%20K", "neighborhood": "Maplewood, NJ" },
+    "timestamp": "5 days ago",
+    "content": "Does anyone have a recommendation for a good local plumber? The sink is leaking and I need someone ASAP.",
+    "likes": 2,
+    "comments": [
+      { "id": "c3", "author": { "name": "Tom", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Tom" }, "content": "Call Bob's Plumbing, they are the best! (555-0192)", "timestamp": "4 days ago" }
+    ],
+    "shares": 0
+  }
+]

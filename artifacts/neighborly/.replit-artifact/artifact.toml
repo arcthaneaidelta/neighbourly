@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Neighborly"
+version = "1.0.0"
+id = "artifacts/neighborly"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22850
+
+[services.development]
+run = "pnpm --filter @workspace/neighborly run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/neighborly", "run", "build" ]
+publicDir = "artifacts/neighborly/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22850"
+BASE_PATH = "/"

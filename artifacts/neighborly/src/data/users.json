@@ -1,0 +1,26 @@
+{
+  "currentUser": {
+    "name": "Alex Johnson",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex%20Johnson",
+    "neighborhood": "Maplewood, NJ",
+    "memberSince": "March 2021",
+    "bio": "Software engineer, amateur baker, and dog dad to a very energetic golden retriever. Always looking for good local coffee shops and hiking trails.",
+    "interests": ["Hiking", "Baking", "Technology", "Dogs", "Community Gardens"],
+    "stats": {
+      "posts": 142,
+      "followers": 284,
+      "following": 156,
+      "reputationScore": 4.9
+    }
+  },
+  "neighbors": [
+    { "id": "u1", "name": "Sarah Miller", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah%20Miller", "neighborhood": "Maplewood, NJ", "isFollowing": true, "mutualConnections": 12 },
+    { "id": "u2", "name": "David Smith", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=David%20Smith", "neighborhood": "Maplewood, NJ", "isFollowing": false, "mutualConnections": 5 },
+    { "id": "u3", "name": "Emily Chen", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emily%20Chen", "neighborhood": "South Orange, NJ", "isFollowing": true, "mutualConnections": 24 },
+    { "id": "u4", "name": "Marcus T", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus", "neighborhood": "Maplewood, NJ", "isFollowing": false, "mutualConnections": 2 },
+    { "id": "u5", "name": "Linda K", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Linda%20K", "neighborhood": "Maplewood, NJ", "isFollowing": true, "mutualConnections": 8 },
+    { "id": "u6", "name": "John D", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=John%20D", "neighborhood": "South Orange, NJ", "isFollowing": false, "mutualConnections": 1 },
+    { "id": "u7", "name": "Amanda Cole", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Amanda%20Cole", "neighborhood": "Maplewood, NJ", "isFollowing": false, "mutualConnections": 4 },
+    { "id": "u8", "name": "Robert Brown", "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Robert%20Brown", "neighborhood": "Maplewood, NJ", "isFollowing": false, "mutualConnections": 0 }
+  ]
+}
