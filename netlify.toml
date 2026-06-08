@@ -1,0 +1,13 @@
+[build]
+  command = "pnpm install && pnpm --filter @workspace/neighborly run build"
+  publish = "artifacts/neighborly/dist/public"
+
+[build.environment]
+  NODE_VERSION   = "20"
+  PNPM_VERSION   = "9"
+  BASE_PATH      = "/"
+
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
